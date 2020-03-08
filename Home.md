@@ -33,11 +33,33 @@ type Customer {
 
 type Booking {
     ID: String
+    listingID: String
     bookingDate: String
     size: Int
     bookingTotal: String
     customerEmail: String
     customers: [Customer]
+
+}
+
+input BookingInput {
+ ID: String
+    listingID: String
+    bookingDate: String
+    size: Int
+    bookingTotal: String
+    customerEmail: String
+    customers: [Customer]
+
+}
+
+type Query {
+  getAllListings: [Listing!]!
+  getAListing(ID: String!): Listing!
+}
+
+type Mutation {
+  makeABooking(input: BookingInput): Boolean
 
 }
 ```
